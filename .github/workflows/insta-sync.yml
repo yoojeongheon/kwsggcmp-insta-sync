@@ -73,11 +73,13 @@ jobs:
           if-no-files-found: ignore
 
       - name: 게시 기록 저장
+        if: always()
         run: |
           if [ -n "$(git status --porcelain state/)" ]; then
             git config user.name "insta-sync-bot"
             git config user.email "actions@users.noreply.github.com"
             git add state/
             git commit -m "게시 기록 업데이트"
+            git pull --rebase -q || true
             git push
           fi

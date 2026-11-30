@@ -183,7 +183,9 @@ def main() -> int:
             continue
         candidates = refs[: args.backfill] if args.backfill else refs
         for r in candidates:
-            if args.backfill or r.key not in state["posted"]:
+            # 실제 게시 모드에서는 backfill 이라도 이미 올린 글은 다시 올리지 않음
+            already = r.key in state["posted"]
+            if (args.backfill and config.DRY_RUN) or not already:
                 queue.append((r, label))
 
     if bootstrapped:
