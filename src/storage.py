@@ -34,3 +34,16 @@ def delete(paths: list[str]) -> None:
         requests.delete(url, json={"prefixes": paths}, headers=_headers(), timeout=30)
     except requests.RequestException as e:
         print(f"  ! 임시 이미지 삭제 실패(다음에 수동 정리): {e}")
+
+
+def ping() -> None:
+    """무료 Supabase 프로젝트가 장기간 미사용으로 일시정지되지 않도록 매 실행마다 가볍게 호출."""
+    if not (config.SUPABASE_URL and config.SUPABASE_SERVICE_KEY):
+        return
+    try:
+        requests.post(
+            f"{config.SUPABASE_URL}/storage/v1/object/list/{config.SUPABASE_BUCKET}",
+            json={"prefix": "", "limit": 1}, headers=_headers(), timeout=20,
+        )
+    except requests.RequestException as e:
+        print(f"  ! Supabase 연결 확인 실패: {e}")

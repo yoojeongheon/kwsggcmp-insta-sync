@@ -159,6 +159,9 @@ def main() -> int:
         print("IG_USER_ID / IG_ACCESS_TOKEN / SUPABASE_* 설정이 없습니다.", file=sys.stderr)
         return 2
 
+    from . import storage
+    storage.ping()
+
     state = load_state()
     bootstrapped = False
     queue: list[tuple[scraper.PostRef, str]] = []
