@@ -7,7 +7,8 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def _env(name: str, default: str = "") -> str:
-    return os.environ.get(name, default).strip()
+    # GitHub Actions는 등록 안 된 변수를 빈 문자열로 넘기므로, 비어 있으면 기본값 사용
+    return os.environ.get(name, "").strip() or default
 
 
 def _bool(name: str, default: bool = False) -> bool:
