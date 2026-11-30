@@ -151,5 +151,7 @@
       "note": "초기 기준점"
     }
   },
-  "failures": {}
+  "failures": {
+    "board_gallery01:1534": 1
+  }
 }
