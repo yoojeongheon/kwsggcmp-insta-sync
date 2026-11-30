@@ -1,1 +1,155 @@
-{"posted": {}, "failures": {}}
+{
+  "posted": {
+    "board_gallery01:1533": {
+      "media_id": null,
+      "at": "2026-11-30T18:19:50+09:00",
+      "note": "초기 기준점"
+    },
+    "board_gallery01:1532": {
+      "media_id": null,
+      "at": "2026-11-30T18:19:50+09:00",
+      "note": "초기 기준점"
+    },
+    "board_gallery01:1531": {
+      "media_id": null,
+      "at": "2026-11-30T18:19:50+09:00",
+      "note": "초기 기준점"
+    },
+    "board_gallery01:1530": {
+      "media_id": null,
+      "at": "2026-11-30T18:19:50+09:00",
+      "note": "초기 기준점"
+    },
+    "board_gallery01:1528": {
+      "media_id": null,
+      "at": "2026-11-30T18:19:50+09:00",
+      "note": "초기 기준점"
+    },
+    "board_gallery01:1527": {
+      "media_id": null,
+      "at": "2026-11-30T18:19:50+09:00",
+      "note": "초기 기준점"
+    },
+    "board_gallery01:1526": {
+      "media_id": null,
+      "at": "2026-11-30T18:19:50+09:00",
+      "note": "초기 기준점"
+    },
+    "board_gallery01:1525": {
+      "media_id": null,
+      "at": "2026-11-30T18:19:50+09:00",
+      "note": "초기 기준점"
+    },
+    "board_gallery01:1524": {
+      "media_id": null,
+      "at": "2026-11-30T18:19:50+09:00",
+      "note": "초기 기준점"
+    },
+    "board_gallery01:1523": {
+      "media_id": null,
+      "at": "2026-11-30T18:19:50+09:00",
+      "note": "초기 기준점"
+    },
+    "board_gallery01:1522": {
+      "media_id": null,
+      "at": "2026-11-30T18:19:50+09:00",
+      "note": "초기 기준점"
+    },
+    "board_gallery01:1521": {
+      "media_id": null,
+      "at": "2026-11-30T18:19:50+09:00",
+      "note": "초기 기준점"
+    },
+    "board_gallery01:1520": {
+      "media_id": null,
+      "at": "2026-11-30T18:19:50+09:00",
+      "note": "초기 기준점"
+    },
+    "board_gallery01:1519": {
+      "media_id": null,
+      "at": "2026-11-30T18:19:50+09:00",
+      "note": "초기 기준점"
+    },
+    "board_gallery01:1518": {
+      "media_id": null,
+      "at": "2026-11-30T18:19:50+09:00",
+      "note": "초기 기준점"
+    },
+    "board_notice03:253": {
+      "media_id": null,
+      "at": "2026-11-30T18:19:50+09:00",
+      "note": "초기 기준점"
+    },
+    "board_notice03:252": {
+      "media_id": null,
+      "at": "2026-11-30T18:19:50+09:00",
+      "note": "초기 기준점"
+    },
+    "board_notice03:251": {
+      "media_id": null,
+      "at": "2026-11-30T18:19:50+09:00",
+      "note": "초기 기준점"
+    },
+    "board_notice03:250": {
+      "media_id": null,
+      "at": "2026-11-30T18:19:50+09:00",
+      "note": "초기 기준점"
+    },
+    "board_notice03:249": {
+      "media_id": null,
+      "at": "2026-11-30T18:19:50+09:00",
+      "note": "초기 기준점"
+    },
+    "board_notice03:248": {
+      "media_id": null,
+      "at": "2026-11-30T18:19:50+09:00",
+      "note": "초기 기준점"
+    },
+    "board_notice03:247": {
+      "media_id": null,
+      "at": "2026-11-30T18:19:50+09:00",
+      "note": "초기 기준점"
+    },
+    "board_notice03:246": {
+      "media_id": null,
+      "at": "2026-11-30T18:19:50+09:00",
+      "note": "초기 기준점"
+    },
+    "board_notice03:245": {
+      "media_id": null,
+      "at": "2026-11-30T18:19:50+09:00",
+      "note": "초기 기준점"
+    },
+    "board_notice03:244": {
+      "media_id": null,
+      "at": "2026-11-30T18:19:50+09:00",
+      "note": "초기 기준점"
+    },
+    "board_notice03:243": {
+      "media_id": null,
+      "at": "2026-11-30T18:19:50+09:00",
+      "note": "초기 기준점"
+    },
+    "board_notice03:242": {
+      "media_id": null,
+      "at": "2026-11-30T18:19:50+09:00",
+      "note": "초기 기준점"
+    },
+    "board_notice03:241": {
+      "media_id": null,
+      "at": "2026-11-30T18:19:50+09:00",
+      "note": "초기 기준점"
+    },
+    "board_notice03:240": {
+      "media_id": null,
+      "at": "2026-11-30T18:19:50+09:00",
+      "note": "초기 기준점"
+    },
+    "board_notice03:239": {
+      "media_id": null,
+      "at": "2026-11-30T18:19:50+09:00",
+      "note": "초기 기준점"
+    }
+  },
+  "failures": {}
+}
