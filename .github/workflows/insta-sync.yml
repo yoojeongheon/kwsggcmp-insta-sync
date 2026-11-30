@@ -1,0 +1,83 @@
+name: 홈페이지 → 인스타 자동 게시
+
+on:
+  schedule:
+    # 매일 09:23 ~ 21:23 (한국시간), 1시간마다
+    - cron: "23 0-12 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "미리보기만 (게시하지 않음)"
+        type: boolean
+        default: true
+      backfill:
+        description: "최신 글 N개를 새 글로 간주 (테스트용, 0=끄기)"
+        default: "0"
+      preview_idx:
+        description: "특정 글 번호(board_idx) 미리보기 (비우면 무시)"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: insta-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # 예약 실행 시에는 저장소 변수 DRY_RUN 을 따름 (기본 true → 실제 게시하려면 Variables 에서 false 로)
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && format('{0}', inputs.dry_run) || vars.DRY_RUN || 'true' }}
+      PREVIEW_IDX: ${{ inputs.preview_idx }}
+      BACKFILL: ${{ inputs.backfill || '0' }}
+      IMAGE_MODE: ${{ vars.IMAGE_MODE || 'card_photos' }}
+      FACE_POLICY: ${{ vars.FACE_POLICY || 'blur' }}
+      HASHTAGS: ${{ vars.HASHTAGS }}
+      BOARDS: ${{ vars.BOARDS }}
+      IG_HOST: ${{ vars.IG_HOST || 'https://graph.facebook.com' }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: 한글 폰트 설치
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk
+
+      - run: pip install -r requirements.txt
+
+      - name: 실행
+        run: |
+          if [ -n "$PREVIEW_IDX" ]; then
+            python -m src.main --preview "$PREVIEW_IDX"
+          else
+            python -m src.main --backfill "$BACKFILL"
+          fi
+
+      - name: 미리보기 이미지 보관 (3일)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: preview
+          path: out/
+          retention-days: 3
+          if-no-files-found: ignore
+
+      - name: 게시 기록 저장
+        run: |
+          if [ -n "$(git status --porcelain state/)" ]; then
+            git config user.name "insta-sync-bot"
+            git config user.email "actions@users.noreply.github.com"
+            git add state/
+            git commit -m "게시 기록 업데이트"
+            git push
+          fi
