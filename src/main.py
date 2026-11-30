@@ -50,12 +50,14 @@ def build_caption(post: scraper.Post) -> str:
     body = re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
 
     head = f"[{tag}] {main}" if tag else main
-    parts = [head, body, config.CAPTION_FOOTER, config.HASHTAGS]
+    tags = config.HASHTAGS or " ".join(
+        t for t in [config.HASHTAGS_COMMON, config.BOARD_HASHTAGS.get(post.ref.board, "")] if t)
+    parts = [head, body, config.CAPTION_FOOTER, tags]
     caption = "\n\n".join(p for p in parts if p)
 
     # 인스타 제한: 2,200자, 해시태그 30개
     if len(caption) > 2200:
-        tail = "\n\n".join(p for p in [config.CAPTION_FOOTER, config.HASHTAGS] if p)
+        tail = "\n\n".join(p for p in [config.CAPTION_FOOTER, tags] if p)
         room = 2200 - len(tail) - len(head) - 8
         caption = f"{head}\n\n{body[:max(0, room)].rstrip()}…\n\n{tail}"
     return caption

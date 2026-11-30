@@ -44,15 +44,24 @@ IMAGE_SIZE = 1080
 MODEL_PATH = ROOT / "models" / "face_detection_yunet_2023mar.onnx"
 
 # ── 카드 디자인 ────────────────────────────────────────
-CARD_BG = _env("CARD_BG", "#FDF6EC")
-CARD_ACCENT = _env("CARD_ACCENT", "#E8875B")
-CARD_TEXT = _env("CARD_TEXT", "#2E2E2E")
-PAD_BG = _env("PAD_BG", "#FFFFFF")  # 사진을 정사각형으로 맞출 때 여백 색
+# 기관 로고 색(남색·초록) 기반
+CARD_BG = _env("CARD_BG", "#F5F8FC")
+CARD_ACCENT = _env("CARD_ACCENT", "#1F3C88")   # 남색: 라벨, 구분선
+CARD_ACCENT2 = _env("CARD_ACCENT2", "#7BB93C")  # 초록: 상단 바
+CARD_TEXT = _env("CARD_TEXT", "#1B2338")
+# 사진 여백 처리: blur = 같은 사진을 흐리게 깔아 채움 / 색상코드(#FFFFFF 등) = 단색 여백
+PAD_MODE = _env("PAD_MODE", "blur")
 FONT_BOLD = _env("FONT_BOLD", "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc")
 FONT_REGULAR = _env("FONT_REGULAR", "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc")
 
 # ── 캡션 ──────────────────────────────────────────────
-HASHTAGS = _env("HASHTAGS", "#경기북부아동일시보호소 #대한사회복지회 #아동보호 #의정부")
+# HASHTAGS 변수를 설정하면 모든 게시판에 그 값만 사용. 비워두면 게시판별 기본값 사용
+HASHTAGS = _env("HASHTAGS")
+HASHTAGS_COMMON = "#경기북부아동일시보호소 #대한사회복지회"
+BOARD_HASHTAGS = {
+    "board_gallery01": "#아동보호 #의정부 #아이들의일상",
+    "board_notice03": "#후원 #나눔 #감사합니다 #의정부",
+}
 CAPTION_FOOTER = _env(
     "CAPTION_FOOTER",
     "📍 경기북부아동일시보호소\n🔗 자세한 소식은 홈페이지(kwsggcmp.co.kr)에서 확인해 주세요.",

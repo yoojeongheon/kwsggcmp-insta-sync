@@ -55,8 +55,9 @@ def make_card(title: str, board_label: str, date: str, logo: Image.Image | None 
     margin = 96
     tag, main = split_tag(title)
 
-    # 상단 강조 바
-    d.rectangle([0, 0, S, 18], fill=config.CARD_ACCENT)
+    # 상단 강조 바 (초록) + 얇은 남색 선
+    d.rectangle([0, 0, S, 18], fill=config.CARD_ACCENT2)
+    d.rectangle([0, 18, S, 24], fill=config.CARD_ACCENT)
 
     # 제목 (길이에 따라 글자 크기 조정)
     size = 92
@@ -115,11 +116,25 @@ def decode(data: bytes) -> np.ndarray | None:
 
 
 def fit_square(img_bgr: np.ndarray) -> Image.Image:
-    """사진을 자르지 않고 1080x1080 정사각형 안에 맞춘다(인스타 비율 제한 회피)."""
+    """사진을 자르지 않고 1080x1080 정사각형 안에 맞춘다(인스타 비율 제한 회피).
+    여백은 같은 사진을 크게 흐리게 깔아 채운다(이미 얼굴 블러가 끝난 이미지를 사용)."""
+    from PIL import ImageEnhance, ImageFilter
     pil = Image.fromarray(cv2.cvtColor(img_bgr, cv2.COLOR_BGR2RGB))
-    pil.thumbnail((S, S), Image.LANCZOS)
-    canvas = Image.new("RGB", (S, S), config.PAD_BG)
-    canvas.paste(pil, ((S - pil.width) // 2, (S - pil.height) // 2))
+    fg = pil.copy()
+    fg.thumbnail((S, S), Image.LANCZOS)
+
+    if config.PAD_MODE == "blur":
+        # 정사각형을 꽉 채우도록 확대 후 가운데 자르기 → 강한 블러 → 살짝 어둡게
+        scale = S / min(pil.width, pil.height)
+        bg = pil.resize((max(S, int(pil.width * scale)), max(S, int(pil.height * scale))), Image.LANCZOS)
+        left, top = (bg.width - S) // 2, (bg.height - S) // 2
+        bg = bg.crop((left, top, left + S, top + S))
+        bg = bg.resize((S // 8, S // 8), Image.BILINEAR).filter(ImageFilter.GaussianBlur(6)).resize((S, S), Image.BILINEAR)
+        canvas = ImageEnhance.Brightness(bg).enhance(0.78)
+    else:
+        canvas = Image.new("RGB", (S, S), config.PAD_MODE)
+
+    canvas.paste(fg, ((S - fg.width) // 2, (S - fg.height) // 2))
     return canvas
 
 
