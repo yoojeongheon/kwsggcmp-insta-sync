@@ -81,8 +81,9 @@ STATE_PATH = ROOT / "state" / "posted.json"
 OUT_DIR = ROOT / "out"
 
 # ── Instagram (통합 로그인 방식 API: graph.facebook.com + 시스템 사용자 토큰) ──
-IG_USER_ID = _env("IG_USER_ID")
-IG_ACCESS_TOKEN = _env("IG_ACCESS_TOKEN")
+IG_USER_ID = re.sub(r"\D", "", _env("IG_USER_ID"))
+# 토큰을 붙여넣을 때 줄바꿈·공백이 섞여 들어가는 경우 제거
+IG_ACCESS_TOKEN = re.sub(r"\s+", "", _env("IG_ACCESS_TOKEN"))
 IG_API_VERSION = _env("IG_API_VERSION", "v25.0")
 IG_HOST = _env("IG_HOST", "https://graph.facebook.com")
 
