@@ -8,7 +8,11 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def _env(name: str, default: str = "") -> str:
     # GitHub Actions는 등록 안 된 변수를 빈 문자열로 넘기므로, 비어 있으면 기본값 사용
-    return os.environ.get(name, "").strip() or default
+    v = os.environ.get(name, "").strip().strip('"').strip("'")
+    # 시크릿에 "이름=값" 형태로 통째로 붙여넣은 경우 값만 사용
+    if v.startswith(name + "="):
+        v = v[len(name) + 1:].strip().strip('"').strip("'")
+    return v or default
 
 
 def _bool(name: str, default: bool = False) -> bool:
