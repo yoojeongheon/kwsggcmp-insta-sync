@@ -1,5 +1,6 @@
 """환경변수 기반 설정. GitHub Actions에서는 Secrets/Variables로 주입한다."""
 import os
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -72,6 +73,7 @@ IG_API_VERSION = _env("IG_API_VERSION", "v25.0")
 IG_HOST = _env("IG_HOST", "https://graph.facebook.com")
 
 # ── 임시 이미지 호스팅 (Supabase Storage, 공개 버킷) ──────
-SUPABASE_URL = _env("SUPABASE_URL").rstrip("/")
+# "https://xxx.supabase.co/rest/v1/" 처럼 경로가 붙어 있어도 기본 주소만 사용
+SUPABASE_URL = re.sub(r"(\.supabase\.co).*$", r"\1", _env("SUPABASE_URL").rstrip("/"))
 SUPABASE_SERVICE_KEY = _env("SUPABASE_SERVICE_KEY")
 SUPABASE_BUCKET = _env("SUPABASE_BUCKET", "insta-temp")
