@@ -51,7 +51,9 @@ FACE_POLICY = _env("FACE_POLICY", "blur")
 # 얼굴 하나가 사진 면적의 이 비율보다 크면(클로즈업) 블러해도 식별 위험이 커서 사진을 제외
 MAX_FACE_AREA_RATIO = float(_env("MAX_FACE_AREA_RATIO", "0.06"))
 # 낮을수록 더 많이 잡음(오탐 증가). 아동 보호 목적이라 일부러 낮게 둔다.
-FACE_SCORE_THRESHOLD = float(_env("FACE_SCORE_THRESHOLD", "0.5"))
+FACE_SCORE_THRESHOLD = float(_env("FACE_SCORE_THRESHOLD", "0.35"))
+# 사진 면적의 2%를 넘는 큰 얼굴에 적용하는 더 높은 기준 (배경을 얼굴로 착각하는 것 방지)
+LARGE_FACE_SCORE = float(_env("LARGE_FACE_SCORE", "0.55"))
 MAX_IMAGES = min(int(_env("MAX_IMAGES", "10")), 10)
 IMAGE_SIZE = 1080
 MODEL_PATH = ROOT / "models" / "face_detection_yunet_2023mar.onnx"
