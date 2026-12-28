@@ -15,6 +15,15 @@ def _env(name: str, default: str = "") -> str:
     return v or default
 
 
+def redact(text: object) -> str:
+    """로그에 토큰·키가 찍히지 않도록 가린다 (실행 로그는 공개될 수 있음)."""
+    s = str(text)
+    for secret in (IG_ACCESS_TOKEN, SUPABASE_SERVICE_KEY):
+        if secret:
+            s = s.replace(secret, "***")
+    return re.sub(r"(access_token=)[^&\s'\")]+", r"\1***", s)
+
+
 def _bool(name: str, default: bool = False) -> bool:
     v = _env(name)
     if not v:

@@ -47,8 +47,8 @@
    - 무료 프로젝트는 오래 쓰지 않으면 일시정지될 수 있습니다. 게시가 실패하면 Supabase 대시보드에서 **Restore**를 눌러주세요.
 
 ### 4. GitHub 저장소 만들기
-1. GitHub에 **Private** 저장소를 새로 만들고 이 폴더 내용을 그대로 올립니다.
-   > 미리보기 이미지가 Actions 아티팩트로 저장되기 때문에 반드시 **Private**으로 만드세요.
+1. GitHub에 저장소를 새로 만들고 이 폴더 내용을 그대로 올립니다. **Public**이면 Actions 실행이 무료이고, Private이면 계정의 월 무료 사용량을 씁니다.
+   > 공개 저장소에서는 미리보기 이미지를 저장하지 않습니다. 미리보기는 아래 "로컬에서 미리보기"로 확인하세요. 토큰과 키는 반드시 Secrets에만 넣으세요.
 2. **Settings → Secrets and variables → Actions**에서 아래 값을 등록합니다.
 
 **Secrets**
@@ -72,7 +72,7 @@
 
 ### 5. 테스트 → 실제 운영
 1. **Actions → 홈페이지 → 인스타 자동 게시 → Run workflow**에서 `미리보기만`을 체크하고 `backfill`에 `1`을 넣어 실행합니다.
-   - 실행이 끝나면 **Artifacts → preview**를 내려받아 이미지와 `caption.txt`를 확인합니다.
+   - (비공개 저장소만) 실행이 끝나면 **Artifacts → preview**를 내려받아 이미지와 `caption.txt`를 확인합니다.
    - 특정 글을 보고 싶으면 `preview_idx`에 글 번호를 넣습니다. 글 번호는 주소의 `board_idx=` 뒤 숫자입니다.
 2. 결과가 괜찮으면 같은 방식으로 `미리보기만`을 해제하고 `backfill`을 `1`로 실행해 실제 게시를 한 번 확인합니다.
 3. **Variables**에서 `DRY_RUN`을 `false`로 바꾸면 그때부터 매시간 자동으로 실행됩니다.

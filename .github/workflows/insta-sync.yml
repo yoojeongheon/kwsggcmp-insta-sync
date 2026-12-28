@@ -63,8 +63,9 @@ jobs:
             python -m src.main --backfill "$BACKFILL"
           fi
 
+      # 공개 저장소에서는 아티팩트를 누구나 받을 수 있으므로 비공개일 때만 보관
       - name: 미리보기 이미지 보관 (3일)
-        if: always()
+        if: always() && github.event.repository.private == true
         uses: actions/upload-artifact@v6
         with:
           name: preview

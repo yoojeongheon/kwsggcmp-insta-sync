@@ -33,7 +33,7 @@ def delete(paths: list[str]) -> None:
     try:
         requests.delete(url, json={"prefixes": paths}, headers=_headers(), timeout=30)
     except requests.RequestException as e:
-        print(f"  ! 임시 이미지 삭제 실패(다음에 수동 정리): {e}")
+        print(f"  ! 임시 이미지 삭제 실패(다음에 수동 정리): {config.redact(e)}")
 
 
 def ping() -> None:
@@ -46,4 +46,4 @@ def ping() -> None:
             json={"prefix": "", "limit": 1}, headers=_headers(), timeout=20,
         )
     except requests.RequestException as e:
-        print(f"  ! Supabase 연결 확인 실패: {e}")
+        print(f"  ! Supabase 연결 확인 실패: {config.redact(e)}")

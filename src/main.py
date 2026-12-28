@@ -172,7 +172,7 @@ def main() -> int:
         try:
             refs = scraper.list_posts(board)
         except Exception as e:
-            print(f"! {label} 목록 읽기 실패: {e}")
+            print(f"! {label} 목록 읽기 실패: {config.redact(e)}")
             continue
         print(f"● {label}: 목록 {len(refs)}건")
         board_seen = any(k.startswith(board + ":") for k in state["posted"])
@@ -218,7 +218,7 @@ def main() -> int:
             done += 1
         except Exception as e:
             state["failures"][ref.key] = fails + 1
-            print(f"    ✗ 실패({fails + 1}/{config.MAX_FAILURES}): {e}")
+            print(f"    ✗ 실패({fails + 1}/{config.MAX_FAILURES}): {config.redact(e)}")
             if not config.DRY_RUN:
                 save_state(state)
 
